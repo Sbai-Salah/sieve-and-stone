@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ikhlass · Pervious Concrete Research Lab</title>
+<meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧱</text></svg>">
+<style>
+:root{--bg:#07182b;--bg2:#0c2540;--ln:#16456e;--cy:#38bdf8;--or:#ff8a1f;--gr:#9aa7b4;--tx:#e8f1f8;--ok:#4ade80;--bad:#ff5d6c}
+*{box-sizing:border-box}body{margin:0;color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:linear-gradient(var(--ln)22 1px,transparent 1px),linear-gradient(90deg,var(--ln)22 1px,transparent 1px);background-size:32px 32px}
+.mono,h1,h2,nav button,label,th{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+header{padding:18px 20px;border-bottom:1px solid var(--ln);background:#07182bcc;position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.brand{font-size:12px;letter-spacing:3px;color:var(--cy)}h1{margin:2px 0 0;font-size:20px}h1 span{color:var(--or)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}nav button{background:none;border:1px solid var(--ln);color:var(--gr);padding:6px 12px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}nav button.on,nav button:hover{color:var(--bg);background:var(--cy);border-color:var(--cy)}
+main{max-width:1150px;margin:auto;padding:18px}section{display:none}section.on{display:block;animation:in .5s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:linear-gradient(160deg,var(--bg2),#0a1f36);border:1px solid var(--ln);border-left:3px solid var(--cy);padding:14px;position:relative}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}h2{font-size:15px;color:var(--cy);letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
+.hero{padding:34px 18px;text-align:center}.hero big{display:block;font-size:clamp(28px,6vw,54px);font-weight:800}.hero big span{color:var(--or)}
+.k{display:flex;gap:10px}.k div{flex:1;border:1px solid var(--ln);padding:10px;text-align:center}.k b{display:block;font-size:26px;color:var(--or)}.k small{color:var(--gr)}
+label{display:flex;justify-content:space-between;color:var(--gr);font-size:12px;margin-top:9px}label b{color:var(--tx)}input[type=range]{width:100%;accent-color:var(--or)}
+button.a,input,select{background:var(--or);color:#111;border:0;padding:8px 12px;font-weight:700;cursor:pointer}input[type=text],input[type=password],input[type=number]{background:#06121f;color:var(--tx);border:1px solid var(--ln);font-weight:400;width:100%}
+canvas{width:100%;display:block;background:#06121f;border:1px solid var(--ln)}.badge{display:inline-block;padding:2px 9px;font-size:12px;margin:6px 4px 0 0;border:1px solid}.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:right}th{color:var(--cy);position:sticky;top:0;background:var(--bg2)}td:nth-child(2),th:nth-child(2){text-align:left}.sc{max-height:380px;overflow:auto}
+.c3{opacity:0;transform:translateY(24px);transition:.7s}.c3.v{opacity:1;transform:none}.c3 canvas{height:110px;margin-bottom:8px}.c3 em{color:var(--or);font-style:normal}.c3 p{margin:4px 0;color:#c8d6e2}
+a{color:var(--cy)}.ref{margin:0 0 10px;padding-left:10px;border-left:2px solid var(--or)}.ref small{color:var(--gr)}
+#lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}#lock .card{max-width:380px;width:100%;text-align:center}
+.warn{font-size:12px;color:var(--gr)}
+</style></head><body>
+<div id="lock"><div class="card"><div class="brand">RESTRICTED · RESEARCH DATA</div><h1>🧱 Ikhlass Lab</h1><p class="warn">Data are AES-256 encrypted in your browser. Enter the passphrase shared with you.</p><input id="pw" type="password" placeholder="passphrase" autocomplete="off"><br><br><button class="a" id="go">UNLOCK</button><p id="lm" class="bad"></p><p class="warn" id="fb" hidden>Opened from a local file? Pick data.enc.json: <input type="file" id="ff"></p></div></div>
+<header><div class="brand">CIVIL ENGINEERING · MATERIALS RESEARCH</div><h1>Pervious Concrete <span>Lab</span> · for Ikhlass</h1>
+<nav id="nav"></nav></header>
+<main>
+<section id="home" class="on"><div class="card hero"><div class="brand">PROJECT // VALORISATION OF CONCRETE WASTE</div><big>Drain more. <span>Break less.</span></big><p>Recycled-aggregate pervious pavers for pedestrian crossings. A data-driven search for the mix that is porous enough to drain and strong enough to walk on.</p></div><br>
+<div class="g" id="stats"></div><br><div class="g"><div class="card"><h2>Mission</h2><p>Turn crushed ready-mix waste concrete into drainage pavers. Fix the inputs (cement, water/cement ratio, aggregate size and amount, admixtures), predict porosity and strength, and invert the model to propose the best formula.</p></div><div class="card"><h2>How to use this app</h2><p><b>Beginner</b> explains every concept with animations. <b>Lab</b> predicts and suggests mixes. <b>Data</b> is editable and re-exports an encrypted file. <b>Refs</b> lists sources. <b>Roadmap</b> has next steps and open questions.</p></div></div></section>
+<section id="beginner"><div class="card"><h2>Interactive demo · why holes matter</h2><canvas id="demo" height="260"></canvas><label>Paste (cement glue) amount <b id="pv"></b></label><input id="ps" type="range" min="0" max="100" value="35"><div class="k" style="margin-top:10px"><div><b id="dr">–</b><small>drainage</small></div><div><b id="st">–</b><small>strength</small></div></div><p class="warn">Less paste: water flows through the gaps but the stones are barely glued. More paste: strong, but the gaps clog. That is the whole trade-off.</p></div><br><div class="g" id="cards"></div></section>
+<section id="lab"><div class="g"><div class="card"><h2>Mix inputs</h2><div id="sl"></div><label>Target porosity ≥ <b id="tpv"></b> %</label><input id="tp" type="range" min="10" max="35" value="18"><label>Target strength ≥ <b id="tfv"></b> MPa</label><input id="tf" type="range" min="2" max="30" value="10"><br><button class="a" id="opt">SUGGEST BEST MIX</button><p class="warn" id="msg"></p></div>
+<div class="card"><h2>Prediction (Gaussian process)</h2><div class="k"><div><b id="po">–</b><small>porosity % ±σ</small></div><div><b id="fc">–</b><small>strength MPa ±σ</small></div></div><div id="bd"></div><canvas id="cv" width="600" height="330" style="margin-top:8px"></canvas><p class="warn">Dots: measured mixes. Ring: current prediction (size = uncertainty). Green: target zone. Proof of concept: confirm in the lab.</p></div></div></section>
+<section id="data"><div class="card"><h2>Dataset (editable, encrypted at rest)</h2><div class="sc"><table id="tb"></table></div><br><div class="g" id="add"></div><br><button class="a" id="addb">ADD MIX</button> <button class="a" id="exp">EXPORT data.enc.json</button> <button class="a" id="csv">DOWNLOAD CSV</button><p class="warn">Changes live in your browser only. Export, replace data.enc.json in the repository, commit. The model refits instantly on the edited rows (kernel settings stay fixed).</p></div></section>
+<section id="refs"><div class="card"><h2>References &amp; sources</h2><div id="rl"></div></div></section>
+<section id="road"><div class="g" id="rd"></div></section>
+</main>
+<script id="content" type="application/json">
+{"concepts":[
+{"k":"flow","t":"Pervious concrete","d":"Concrete with the sand mostly removed. Stones are lightly coated with glue and touch at points, so water runs through the gaps. <em>Béton drainant.</em>"},
+{"k":"paste","t":"Cement paste","d":"Cement + water = paste, the glue. A thin coat bonds the stones; too much fills the gaps."},
+{"k":"flow","t":"Porosity (%)","d":"Share of the block that is empty space. 20 % means one fifth is air gaps, like a sponge."},
+{"k":"flow","t":"Permeability","d":"How fast water really passes. It needs <em>connected</em> holes, not sealed bubbles."},
+{"k":"press","t":"Compressive strength (MPa)","d":"Squeezing force the block survives before crushing. Pedestrian use needs far less than road traffic."},
+{"k":"press","t":"Tensile strength","d":"Resistance to bending or pulling apart. Pavers usually crack in bending, so it matters as much as compression."},
+{"k":"ratio","t":"Water/cement ratio (w/c)","d":"Water weight ÷ cement weight. Low = strong but dry; high = runny paste that slumps and clogs pores."},
+{"k":"rca","t":"Recycled aggregate","d":"Stones made by crushing old concrete. They carry soft old mortar, so they are more absorbent and weaker. Your data: strength halves from 0 to 100 %."},
+{"k":"seesaw","t":"The trade-off","d":"More porosity = better drainage but lower strength. The research seeks the best balance."},
+{"k":"pts","t":"Surrogate model","d":"A fast statistical stand-in for lab tests. Learns from measured mixes and predicts new ones with an uncertainty."},
+{"k":"pts","t":"Validation (LOO)","d":"Hide one mix, predict it, repeat. Good inside a lab, but failed on a new lab: we need more, standardised data."},
+{"k":"grid","t":"Design of Experiments","d":"A smart grid of mixes that reveals how all factors interact with the fewest specimens."},
+{"k":"seesaw","t":"Pareto front","d":"Mixes where you cannot improve drainage without losing strength, or the reverse. The menu of best compromises."}],
+"refs":[
+["ACI Committee 522, Pervious Concrete: Report (PRC-522-23)","Void content 15-35 %, typical strength 2.8-28 MPa","https://www.concrete.org/Portals/0/Files/PDF/Previews/522-23_preview.pdf"],
+["Strength, porosity and permeability of pervious concrete with natural vs recycled aggregate (Int. J. Concr. Struct. Mater., 2012)","RCA lowers strength at equal porosity, not permeability","https://link.springer.com/article/10.1007/s40069-012-0024-x"],
+["Tamimi, Tabsh, El-Emam (2023) Pervious concrete with recycled coarse aggregate and date palm fibres, Materials 16","−36 % compressive, −57 % tensile at 100 % RCA","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10707473/"],
+["Zhu et al. (2020) Permeability of recycled aggregate pervious concrete with fibers, Materials 13","Porosity-tortuosity permeability model","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7013612/"],
+["Wu & Pieralisi, Optimizing pervious concrete with ML (ANN)","R² 0.97-0.98 for permeability and strength","https://upcommons.upc.edu/entities/publication/c76383ea-360b-4805-bad6-ba3659c017ca/full"],
+["Predictive modeling of pervious concrete using XGBoost (arXiv 2206.00003)","XGBoost beats SVR on strength, porosity, density","https://arxiv.org/pdf/2206.00003"],
+["Baseer & Ali, Machine learning-based compressive strength prediction in pervious concrete","Multi-algorithm comparison","https://www.mdpi.com/2673-4109/7/1/3"],
+["Target porosity and w/c effects with FE modelling (2025), Materials 18(17)","Empirical porosity-strength-permeability equations","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12429140/"],
+["Power-law relations: porosity, permeability, strength, abrasion (arXiv 2406.04372)","Correlations by power law","https://pdf.arxiv.org/pdf/2406.04372"],
+["Treated RCA + silica fume, LACCEI 2025","15-23 MPa, infiltration 0.84-1.19 cm/s","https://proceedings.laccei.org/index.php/laccei/article/view/3890"],
+["Barreto Sandoval et al. (2019) Correlation between permeability and porosity for pervious concrete, DYNA","Exponential permeability-porosity equation","https://doaj.org/article/2061f5a104814309800fd83791a3729e"],
+["Bu, Du, Hou (2021) ANN for recycled aggregate concrete strength, Materials 14","ANN deviation under 15 %","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8304198/"],
+["DATA SOURCE: Fan Yu (2019), influence of aggregate size (as labelled in the Excel)","Rows 1-8. Full citation to be confirmed with Ikhlass","" ],
+["DATA SOURCES: Series B (ids 9-28), id 29, RCA series (ids 32-36)","Authors unknown in the Excel. Ask Ikhlass and add here","" ]],
+"road":[["Next steps","1. Add permeability, tensile strength, compaction, curing age, specimen type, admixture and source columns.<br>2. Extract 15-30 published mixes into the same table (fixes the cross-lab failure).<br>3. Run a Box-Behnken DoE: cement, w/c, RCA %, aggregate size.<br>4. Active learning: model proposes 5 uncertain mixes, lab tests, retrain.<br>5. Multi-objective optimisation for the Pareto front."],["Questions for Ikhlass","• Which paver standard sets the strength and permeability limits?<br>• Test method, age and compaction for each strength?<br>• Are ids 30, 31, 37-41 tested or planned?<br>• Cement type, admixtures, sand, RCA preparation and absorption?<br>• Goal: a publishable formula or a plant optimiser tool?"],["Material levers","Treated RCA (carbonation, paste coating), silica fume or fly ash, 10-20 % natural sand, fibres, superplasticiser."],["Known limits","34 rows, 3 sources, no permeability or tensile data. Models work inside a series, fail on a new source. Targets 18 % / 10 MPa are placeholders."]]}
+</script>
+<script id="core">
+const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),u2b=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+async function key(pw,salt,it){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:it,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function dec(pw,o){const k=await key(pw,b2u(o.salt),o.iter);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b2u(o.iv)},k,b2u(o.ct))))}
+async function enc(pw,obj){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000,k=await key(pw,salt,it);return{v:1,iter:it,salt:u2b(salt),iv:u2b(iv),ct:u2b(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(obj)))))}}
+const FE=["cement","wc","dmean","dens","rca"];
+function inv(A){const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i==j))]);for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];const d=M[i][i];for(let j=0;j<2*n;j++)M[i][j]/=d;for(let r=0;r<n;r++)if(r!=i){const f=M[r][i];if(f)for(let j=0;j<2*n;j++)M[r][j]-=f*M[i][j]}}return M.map(r=>r.slice(n))}
+function fit(P,t){const z=r=>FE.map((f,i)=>(r[f]-P.mean[i])/P.scale[i]),X=P.rows.map(z),y=P.rows.map(r=>r[t]),n=y.length,ym=y.reduce((a,b)=>a+b,0)/n,ys=Math.sqrt(y.reduce((a,b)=>a+(b-ym)**2,0)/n)||1,h=P.hp[t],kf=(a,b)=>h.C*Math.exp(-.5*a.reduce((s,v,i)=>s+((v-b[i])/h.ls[i])**2,0));
+const K=X.map((a,i)=>X.map((b,j)=>kf(a,b)+(i==j?h.noise+1e-8:0))),Ki=inv(K),yn=y.map(v=>(v-ym)/ys),al=Ki.map(r=>r.reduce((s,v,j)=>s+v*yn[j],0));return{X,Ki,al,ym,ys,h,z,kf}}
+function pred(m,x){const z=m.z(x),k=m.X.map(r=>m.kf(r,z)),mu=k.reduce((s,v,i)=>s+v*m.al[i],0);let q=0;k.forEach((ki,i)=>{q+=ki*m.Ki[i].reduce((s,v,j)=>s+v*k[j],0)});return[mu*m.ys+m.ym,Math.sqrt(Math.max(m.h.C-q,0))*m.ys]}
+</script>
+<script>
+const $=id=>document.getElementById(id),CT=JSON.parse($("content").textContent);let P,PW,MP,MF;
+const tabs=[["home","Home"],["beginner","Beginner"],["lab","Lab"],["data","Data"],["refs","Refs"],["road","Roadmap"]];
+$("nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]=="home"?"on":""}">${t[1]}</button>`).join("");
+$("nav").onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="beginner")reveal();if(t=="lab")draw()};
+async function unlock(o){try{P=await dec($("pw").value,o);PW=$("pw").value;$("lock").style.display="none";init()}catch(e){$("lm").textContent="Wrong passphrase or corrupted file."}}
+let ENC=null;fetch("data.enc.json").then(r=>r.json()).then(o=>ENC=o).catch(()=>$("fb").hidden=false);
+$("go").onclick=()=>ENC?unlock(ENC):($("lm").textContent="Data file not loaded yet.");$("pw").onkeydown=e=>e.key=="Enter"&&$("go").click();
+$("ff").onchange=async e=>{ENC=JSON.parse(await e.target.files[0].text());$("lm").textContent="File loaded. Enter the passphrase."};
+const S=[["cement","Cement kg/m³",250,480,5,350],["wc","Water/cement",.28,.45,.005,.36],["dmean","Mean aggregate size mm",3.5,14,.25,7],["dens","Aggregate density",2.1,2.95,.01,2.6],["rca","Recycled aggregate %",0,100,5,0]];
+function init(){refit();$("sl").innerHTML=S.map(s=>`<label>${s[1]}<b id="v_${s[0]}"></b></label><input type="range" id="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}">`).join("");
+document.querySelectorAll("#lab input").forEach(i=>i.oninput=draw);stats();table();
+$("add").innerHTML=["cement","wc","dmean","dens","rca","por","fc"].map(f=>`<label>${f}<input type="number" step="any" id="n_${f}"></label>`).join("")+`<label>source<input type="text" id="n_src" value="New"></label>`;
+$("cards").innerHTML=CT.concepts.map((c,i)=>`<div class="card c3"><canvas data-k="${c.k}" data-i="${i}" height="110"></canvas><h2>${c.t}</h2><p>${c.d}</p></div>`).join("");
+$("rl").innerHTML=CT.refs.map(r=>`<div class="ref"><b>${r[2]?`<a href="${r[2]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</b><br><small>${r[1]}</small></div>`).join("");
+$("rd").innerHTML=CT.road.map(r=>`<div class="card"><h2>${r[0]}</h2><p>${r[1]}</p></div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("v")),{threshold:.1});window.reveal=()=>document.querySelectorAll(".c3").forEach(c=>io.observe(c));
+$("ps").oninput=()=>{};draw();loop()}
+function refit(){MP=fit(P,"por");MF=fit(P,"fc")}
+function stats(){const r=P.rows,m=a=>Math.max(...a);$("stats").innerHTML=[[r.length,"measured mixes"],[m(r.map(x=>x.fc)).toFixed(1)+" MPa","best strength"],[m(r.map(x=>x.por)).toFixed(1)+" %","max porosity"],[new Set(r.map(x=>x.src)).size,"data sources"]].map(s=>`<div class="card"><div class="k"><div><b>${s[0]}</b><small>${s[1]}</small></div></div></div>`).join("")}
+const cur=()=>Object.fromEntries(S.map(s=>[s[0],+$(s[0]).value])),R=[[250,378],[.31,.44],[3.5,13.8],[2.3,2.92],[0,100]];
+const pr=x=>({p:pred(MP,x),f:pred(MF,x)});
+function draw(){if(!P)return;const x=cur();S.forEach(s=>$("v_"+s[0]).textContent=x[s[0]]);const r=pr(x),tp=+$("tp").value,tf=+$("tf").value;$("tpv").textContent=tp;$("tfv").textContent=tf;
+$("po").textContent=r.p[0].toFixed(1)+" ±"+r.p[1].toFixed(1);$("fc").textContent=r.f[0].toFixed(1)+" ±"+r.f[1].toFixed(1);
+const out=FE.some((f,i)=>x[f]<R[i][0]||x[f]>R[i][1]),ok=r.p[0]>=tp&&r.f[0]>=tf;$("bd").innerHTML=`<span class="badge ${ok?"ok":"bad"}">${ok?"✔ meets both targets":"✘ misses a target"}</span>${out?'<span class="badge bad">outside training range</span>':""}`;
+const c=$("cv"),g=c.getContext("2d"),W=c.width,H=c.height,X=p=>40+(p-10)/28*(W-60),Y=f=>H-30-f/35*(H-50);g.clearRect(0,0,W,H);g.fillStyle="#4ade8022";g.fillRect(X(tp),Y(35),W-20-X(tp),Y(tf)-Y(35));g.strokeStyle="#16456e";g.fillStyle="#9aa7b4";g.font="11px monospace";
+for(let p=10;p<=38;p+=4){g.beginPath();g.moveTo(X(p),10);g.lineTo(X(p),H-30);g.stroke();g.fillText(p,X(p)-6,H-14)}for(let f=0;f<=35;f+=5){g.beginPath();g.moveTo(40,Y(f));g.lineTo(W-10,Y(f));g.stroke();g.fillText(f,10,Y(f)+4)}g.fillText("porosity %",W/2-25,H-2);g.fillText("fc MPa",2,10);
+const src=[...new Set(P.rows.map(q=>q.src))],col=["#38bdf8","#ff8a1f","#f472b6","#4ade80","#facc15","#a78bfa"];P.rows.forEach(q=>{g.fillStyle=col[src.indexOf(q.src)%6];g.beginPath();g.arc(X(q.por),Y(q.fc),4,0,7);g.fill()});
+g.strokeStyle="#fff";g.lineWidth=2.5;g.beginPath();g.ellipse(X(r.p[0]),Y(r.f[0]),Math.max(6,r.p[1]/28*(W-60)),Math.max(6,r.f[1]/35*(H-50)),0,0,7);g.stroke();g.lineWidth=1}
+$("opt").onclick=()=>{const tp=+$("tp").value,tf=+$("tf").value,L=S.map((s,i)=>[Math.max(s[2],R[i][0]),Math.min(s[3],R[i][1])]),C=[];
+for(let n=0;n<8000;n++){const x=Object.fromEntries(S.map((s,i)=>[s[0],L[i][0]+Math.random()*(L[i][1]-L[i][0])]));x.dens=2.3+Math.random()*(2.92-.006*x.rca-2.3);const r=pr(x);C.push({x,r})}
+for(const [m,txt] of [[1,"high confidence (1σ margin)"],[.5,"medium confidence (0.5σ margin)"],[0,"low confidence (mean prediction only), check the ± values"]]){let b=null;for(const c of C){const p=c.r.p,f=c.r.f;if(p[0]-m*p[1]>=tp&&f[0]-m*f[1]>=tf){const sc=p[0]+1.5*f[0]-p[1]-f[1];if(!b||sc>b.sc)b={x:c.x,sc}}}
+if(b){S.forEach(s=>$(s[0]).value=Math.round(b.x[s[0]]/s[4])*s[4]);$("msg").textContent="Best candidate: "+txt+". Confirm in the lab.";draw();return}}
+$("msg").textContent="No mix in the trained range meets both targets. Relax a target or add data."};
+function table(){const F=["id","src",...FE,"por","fc"];$("tb").innerHTML="<tr>"+F.map(f=>`<th>${f}</th>`).join("")+"<th></th></tr>"+P.rows.map((r,i)=>"<tr>"+F.map(f=>`<td>${r[f]}</td>`).join("")+`<td><button class="a" data-d="${i}">×</button></td></tr>`).join("")}
+$("tb").onclick=e=>{const i=e.target.dataset.d;if(i==null||!confirm("Delete this row?"))return;P.rows.splice(+i,1);upd()};
+$("addb").onclick=()=>{const r={id:Math.max(0,...P.rows.map(x=>x.id))+1,src:$("n_src").value||"New"};for(const f of [...FE,"por","fc"]){r[f]=parseFloat($("n_"+f).value);if(isNaN(r[f]))return alert("Fill every numeric field: "+f)}P.rows.push(r);upd()};
+function upd(){refit();table();stats();draw()}
+$("exp").onclick=async()=>{const o=await enc(PW,P);dl("data.enc.json",JSON.stringify(o),"application/json")};
+$("csv").onclick=()=>{const F=["id","src",...FE,"por","fc"];dl("dataset.csv",F.join(",")+"\n"+P.rows.map(r=>F.map(f=>r[f]).join(",")).join("\n"),"text/csv")};
+function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+/* animations */
+let T=0;function loop(){T+=.03;document.querySelectorAll("canvas[data-k]").forEach(an);demo();requestAnimationFrame(loop)}
+function an(c){const g=c.getContext("2d"),W=c.width=c.clientWidth||300,H=c.height,k=c.dataset.k;g.clearRect(0,0,W,H);const cx=W/2,cy=H/2;g.lineWidth=2;
+if(k=="flow"){g.fillStyle="#9aa7b4";for(let i=0;i<8;i++)for(let j=0;j<3;j++){g.beginPath();g.arc(30+i*(W-60)/7+(j%2)*14,20+j*35,13,0,7);g.fill()}g.fillStyle="#38bdf8";for(let i=0;i<14;i++){const x=20+(i*37)%(W-40),y=((T*40+i*23)%(H+10));g.beginPath();g.arc(x+Math.sin(y/9+i)*8,y,3,0,7);g.fill()}}
+else if(k=="paste"){const r=10+8*(Math.sin(T)+1)/2;for(let i=0;i<5;i++){g.fillStyle="#ff8a1f88";g.beginPath();g.arc(35+i*(W-70)/4,cy,r+7,0,7);g.fill();g.fillStyle="#9aa7b4";g.beginPath();g.arc(35+i*(W-70)/4,cy,r,0,7);g.fill()}}
+else if(k=="press"){const d=(Math.sin(T*1.5)+1)/2*16;g.fillStyle="#9aa7b4";g.fillRect(cx-50,H-50,100,40);g.fillStyle="#ff8a1f";g.fillRect(cx-60,10+d,120,12);g.fillStyle="#fff";g.fillText("▼",cx-4,38+d);if(d>13){g.strokeStyle="#ff5d6c";g.beginPath();g.moveTo(cx,H-50);g.lineTo(cx-8,H-30);g.lineTo(cx+4,H-12);g.stroke()}}
+else if(k=="ratio"){const l=.3+.5*(Math.sin(T)+1)/2;g.strokeStyle="#38bdf8";g.strokeRect(cx-30,10,60,H-20);g.fillStyle="#38bdf8aa";g.fillRect(cx-30,H-10-(H-20)*l,60,(H-20)*l);g.fillStyle="#fff";g.fillText("w/c "+(.25+l*.25).toFixed(2),cx+40,cy)}
+else if(k=="rca"){g.fillStyle="#9aa7b4";g.beginPath();g.arc(cx,cy,30,0,7);g.fill();g.strokeStyle="#ff8a1f";g.setLineDash([4,3]);g.beginPath();g.arc(cx,cy,30+8+3*Math.sin(T*2),0,7);g.stroke();g.setLineDash([]);g.fillStyle="#fff";g.fillText("old mortar",cx+48,cy)}
+else if(k=="seesaw"){const a=Math.sin(T)*.25;g.save();g.translate(cx,cy+20);g.rotate(a);g.fillStyle="#ff8a1f";g.fillRect(-90,-4,180,8);g.fillStyle="#38bdf8";g.fillText("DRAIN",-84,-12);g.fillStyle="#4ade80";g.fillText("STRONG",42,-12);g.restore();g.fillStyle="#9aa7b4";g.beginPath();g.moveTo(cx,cy+20);g.lineTo(cx-10,cy+45);g.lineTo(cx+10,cy+45);g.fill()}
+else if(k=="grid"||k=="pts"){for(let i=0;i<5;i++)for(let j=0;j<4;j++){const s=(T+i*.3+j*.2)%4>2;g.fillStyle=k=="grid"?(s?"#ff8a1f":"#16456e"):"#38bdf8";const x=30+i*(W-60)/4,y=20+j*24;if(k=="grid"||j!=3){g.beginPath();g.arc(x,y,4,0,7);g.fill()}}if(k=="pts"){g.strokeStyle="#ff8a1f";g.beginPath();for(let x=20;x<W-20;x+=6){const y=H-30-(x/W)*50-Math.sin(x/30+T)*10;x==20?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}}}
+let DP=[];function demo(){const c=$("demo");if(!c||!c.offsetParent)return;const g=c.getContext("2d"),W=c.width=c.clientWidth,H=c.height,p=+$("ps").value;$("pv").textContent=p+" %";g.clearRect(0,0,W,H);const sp=46,r=13+p*.1,gap=sp-2*r;$("dr").textContent=gap<5?"BLOCKED":Math.round(Math.min(100,gap*4.3))+" %";$("st").textContent=Math.round(25+p*.7)+" %";
+const rows=[70,125,180];g.fillStyle="#9aa7b4";g.strokeStyle="#ff8a1f88";g.lineWidth=p*.12;rows.forEach((y,j)=>{for(let x=sp/2+(j%2)*sp/2;x<W+sp;x+=sp){g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()}});
+while(DP.length<60)DP.push({x:Math.random()*W,y:-Math.random()*H,s:1+Math.random()});g.fillStyle="#38bdf8";DP.forEach(d=>{let blocked=false;rows.forEach((ry,j)=>{if(d.y>ry-r-4&&d.y<ry+r){const off=(j%2)*sp/2,cc=Math.round((d.x-sp/2-off)/sp)*sp+sp/2+off;if(Math.abs(d.x-cc)<r+3){if(gap<5)blocked=true;else d.x+=(d.x<cc?-1:1)*1.6}}});if(!blocked)d.y+=d.s*1.5;if(d.y>H){d.y=-5;d.x=Math.random()*W}g.beginPath();g.arc(d.x,d.y,2.6,0,7);g.fill()})}
+</script></body></html>
